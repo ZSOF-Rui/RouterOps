@@ -1,0 +1,12 @@
+*.log
+*.eml
+*.subj
+*.tmp
+*.bak*
+*.old
+routerops.conf
+lan-devices.known
+lan-watch.targets
+mail-spool/
+iot-state/
+sha256sums

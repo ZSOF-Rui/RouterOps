@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  shell:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shell syntax check (sh -n)
+        run: |
+          for f in install.sh uninstall.sh scripts/*.sh; do
+            echo "sh -n $f"
+            sh -n "$f"
+          done
+      - name: ShellCheck (errors only)
+        continue-on-error: true
+        run: |
+          shellcheck --version
+          shellcheck -S error -s sh install.sh uninstall.sh scripts/*.sh
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check JavaScript syntax
+        run: for f in site/assets/*.js; do node --check "$f"; done
+      - name: Check site files
+        run: |
+          test -f site/index.html
+          test -f site/panel.html
+          test -f site/assets/style.css
+          grep -q '</html>' site/index.html
+          grep -q '</html>' site/panel.html
+          grep -q 'panelEnabled' site/assets/panel.js

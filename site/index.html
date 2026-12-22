@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouterOps — OpenWrt 轻量运维守护套件</title>
+<meta name="description" content="RouterOps：纯 shell、零常驻进程的 OpenWrt 运维守护套件。Wi-Fi 信道自动优化、统一邮件告警、设备守护、空闲重启、看门狗自愈、周报。">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="">RouterOps</a>
+    <nav class="nav">
+      <a href="#features">功能</a>
+      <a href="panel.html">在线 Demo</a>
+      <a href="#install">安装</a>
+      <a href="#security">安全</a>
+      <a href="#inspiration">同类项目</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <span class="eyebrow">OpenWrt · 纯 shell · 零常驻进程</span>
+    <h1>给路由器准备的<span>轻量运维守护套件</span></h1>
+    <p class="lead">RouterOps 把「Wi-Fi 信道自动优化、统一邮件告警、陌生设备监测、空闲重启、看门狗自愈、周报」收进一组可读、可改、可回滚的脚本里——没有面板后台、没有监听端口、没有默认凭据。</p>
+    <div class="hero-actions">
+      <a class="btn" href="panel.html">打开在线 Demo 面板</a>
+      <a class="btn ghost" href="#install">查看安装步骤</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>0</b><span>常驻进程 / 监听端口</span></div>
+      <div class="stat"><b>16</b><span>独立脚本模块</span></div>
+      <div class="stat"><b>~2.5 MiB</b><span>新增软件包占用</span></div>
+      <div class="stat"><b>MIT</b><span>开源许可</span></div>
+    </div>
+  </section>
+
+  <section id="features" class="wrap">
+    <h2>它做什么</h2>
+    <p class="sub">每条能力都对应一个独立脚本：可以只用其中一个，也可以整套安装。</p>
+    <div class="features">
+      <div class="feature"><div class="ico">📡</div><h3>信道自动优化</h3><p>扫描周围 AP，按「功率 × 重叠比例」对候选信道评分；带 20% 滞后阈值防抖，切换后回读校验，不符自动回滚。</p></div>
+      <div class="feature"><div class="ico">✉️</div><h3>统一邮件告警</h3><p>一套 HTML 卡片模板、四级配色；发送失败进入持久化队列，网络恢复后每 5 分钟自动补发。</p></div>
+      <div class="feature"><div class="ico">🛡️</div><h3>设备守护</h3><p>白名单陌生设备告警、IP 冲突、静态租约不符；对关注的监控/IoT 设备提供离线、恢复、信号、传输异常通知。</p></div>
+      <div class="feature"><div class="ico">🔁</div><h3>空闲重启</h3><p>每天 4:00 先做信道优化，再以 60 秒流量判定是否空闲；重启后自动补发「已上线」通知。</p></div>
+      <div class="feature"><div class="ico">🐕</div><h3>外网看门狗</h3><p>连续不通时分级自愈：重启认证 → 重连 WAN → 重启网络；每一步与恢复都发邮件。</p></div>
+      <div class="feature"><div class="ico">📊</div><h3>周报与自检</h3><p>流量、质量、事件、设备五板块周报；每日参数自检；日志按行数/天数自动清理，控制 flash 占用。</p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>面板预览</h2>
+    <p class="sub">下面是 Demo 的静态示意；点击「打开在线 Demo 面板」可以真正操作开关并生成配置片段。</p>
+    <div class="panel-preview">
+      <div class="pp-top"><span>RouterOps · 外部面板（Demo）</span><span class="pp-dots"><i></i><i></i><i></i></span></div>
+      <div class="pp-body">
+        <div class="pp-card"><small>2.4G 信道</small><b><span class="dot"></span>11 · HE20</b></div>
+        <div class="pp-card"><small>5G 信道</small><b><span class="dot"></span>52 · 80MHz</b></div>
+        <div class="pp-card"><small>在线设备（演示）</small><b>5 台</b></div>
+        <div class="pp-card"><small>最后事件（演示）</small><b>10:24 已发送周报</b></div>
+      </div>
+    </div>
+    <p style="margin-top:14px"><a class="btn small" href="panel.html">打开在线 Demo 面板 →</a></p>
+  </section>
+
+  <section id="install" class="wrap">
+    <h2>安装（3 步）</h2>
+    <p class="sub">适用于已装 OpenWrt 的路由器；需要 msmtp 与 coreutils-base64 两个软件包。</p>
+    <div class="steps">
+      <div class="step"><div><b>上传并安装</b><br><code>scp -r routerops root@192.168.1.1:/tmp/ && ssh root@192.168.1.1 "sh /tmp/routerops/install.sh"</code></div></div>
+      <div class="step"><div><b>填写配置（全占位符，需要自己填）</b><br><code>vi /etc/routerops/routerops.conf &amp;&amp; chmod 600 /etc/routerops/routerops.conf</code><br>填入 SMTP 服务器 / 授权码 / 收件邮箱 / 白名单设备 MAC。</div></div>
+      <div class="step"><div><b>生成 msmtp 配置并启用</b><br><code>sh /tmp/routerops/install.sh --gen-msmtp --enable</code><br>之后可 <code>sh /usr/lib/routerops/routerops-selfcheck.sh</code> 检查配置权限与脚本完整性。</div></div>
+    </div>
+    <p style="color:var(--muted);font-size:13px;margin-top:12px">提示：先用 <code>/usr/lib/routerops/wifi-chanopt.sh --dry</code> 与 <code>auto-reboot.sh --dry</code> 演练，确认无误再交给 cron。</p>
+  </section>
+
+  <section id="security" class="wrap">
+    <h2>安全设计</h2>
+    <p class="sub">和「装一个面板就跑」的方案相比，RouterOps 刻意缩小攻击面。</p>
+    <div class="grid2">
+      <div class="card"><h3>不做常驻服务</h3><ul>
+        <li>没有 Web 管理后台、没有 HTTP API、没有监听端口</li>
+        <li>全部由本机 crond 调度，只调用本机工具</li>
+        <li>前端（本页与 Demo）是纯静态页面，不连接路由器、不发任何网络请求</li>
+      </ul></div>
+      <div class="card"><h3>凭据与配置</h3><ul>
+        <li>仓库只含占位符；真实配置在 <code>/etc/routerops/routerops.conf</code></li>
+        <li>公共库强制校验配置权限为 600/400，否则拒绝运行</li>
+        <li>检测到占位符（example.com / &lt;…&gt;）时拒绝发信、拒绝启用 cron</li>
+      </ul></div>
+      <div class="card"><h3>注入与误操作防护</h3><ul>
+        <li>MAC 正则校验；设备名去 CR/LF、HTML 转义；主题 RFC2047 编码</li>
+        <li>临时目录 mktemp -d + trap 清理；无不可信 eval</li>
+        <li>信道切换失败自动回滚；--dry 只演示不落盘</li>
+      </ul></div>
+      <div class="card"><h3>可验证</h3><ul>
+        <li>安装时生成 sha256 清单，<code>routerops-selfcheck.sh</code> 可一键校验</li>
+        <li>告警去重冷却 + 邮件失败重试队列（防风暴、防丢信）</li>
+        <li>开源前可用 gitleaks 扫描；仓库 .gitignore 默认屏蔽配置与日志</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section id="inspiration" class="wrap">
+    <h2>同类开源项目与致谢</h2>
+    <p class="sub">做之前参考过的社区作品（不同之处：RouterOps 是纯 shell 的一体化运维守护，零常驻、带邮件重试与回滚）。</p>
+    <div class="inspo">
+      <a href="https://github.com/Oaklight/openwrt-dfs-checker" target="_blank" rel="noopener"><b>Oaklight / openwrt-dfs-checker</b><span>OpenWrt 5GHz DFS 信道雷达事件自动切换回退</span></a>
+      <a href="https://github.com/aguowork/luci-app-wechatpush" target="_blank" rel="noopener"><b>aguowork / luci-app-wechatpush</b><span>OpenWrt 的微信 / Telegram / 邮件 通知插件</span></a>
+      <a href="https://github.com/den4ik86/TriTon" target="_blank" rel="noopener"><b>den4ik86 / TriTon</b><span>用 TriTon 神经网络为 OpenWrt 选择 Wi-Fi 信道</span></a>
+      <a href="https://forum.openwrt.org/t/chanmgr-luci-app-chanmgr-automatic-wi-fi-channel-width-planning-for-multiple-aps-mesh-safe/254932" target="_blank" rel="noopener"><b>Chanmgr / luci-app-chanmgr</b><span>多 AP 自动信道/频宽规划（LuCI 页面 + 历史）</span></a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">RouterOps · MIT License · 本站为纯静态 GitHub Pages 站点，无后端、无追踪。</footer>
+</body>
+</html>

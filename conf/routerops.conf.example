@@ -1,0 +1,71 @@
+# RouterOps 配置示例 —— 复制为 /etc/routerops/routerops.conf 并改为自己的值
+# 安全要求：chmod 600 /etc/routerops/routerops.conf（脚本会拒绝组/其他可读的配置）
+
+# ---- 身份 / 邮件 ----
+RO_ROUTER_NAME="my-router"
+RO_MAIL_TO="you@example.com"
+RO_MAIL_FROM="sender@example.com"
+RO_FROM_NAME="RouterOps"
+RO_FROM_NAME_CLOUD="RouterOps-Cloud"
+
+# ---- SMTP（install.sh --gen-msmtp 用它生成 /etc/msmtprc）----
+RO_SMTP_HOST="smtp.example.com"
+RO_SMTP_PORT="465"
+RO_SMTP_STARTTLS="off"        # 465 用 off；587 用 on
+RO_SMTP_TLS="on"
+RO_SMTP_USER="sender@example.com"
+RO_SMTP_PASS="<SMTP_AUTH_CODE>"
+
+# ---- 目录 ----
+# RO_STATE_DIR="/root/routerops"
+# RO_LOG_DIR="$RO_STATE_DIR"
+
+# ---- Wi-Fi 信道优化 ----
+RO_WIFI_24_DEV="phy0-ap0"
+RO_WIFI_5_DEV="phy1-ap0"
+RO_WIFI_24_CHANNELS="1 6 11"
+RO_WIFI_24_WIDTH="20"
+RO_WIFI_24_HTMODE="HE20"
+RO_WIFI_5_BLOCKS="42 58 155"
+RO_WIFI_5_WIDTH="80"
+RO_WIFI_5_HTMODE="HE80"
+RO_WIFI_5_MAP="42:36 58:52 155:149"   # 块中心:主信道
+RO_WIFI_HYSTERESIS="0.8"              # 最优 < 当前*0.8 才切换（防抖）
+RO_SKIP_ESSID=""                      # 扫描评分时忽略的 ESSID 前缀（例如自己的 SSID）
+
+# ---- 外部面板（纯静态前端演示/配置生成器；真正控制脚本请用上面的 cron）----
+RO_PANEL_ENABLED="0"                  # 1=显示在线 Demo 面板入口；0=关闭
+
+# ---- 空闲重启 ----
+RO_REBOOT_ENABLE="1"
+RO_REBOOT_WINDOW_START="3"
+RO_REBOOT_WINDOW_END="5"
+RO_REBOOT_IDLE_SEC="60"
+RO_REBOOT_TRAFFIC_THRESHOLD="1048576"
+
+# ---- 局域网 / 设备守护 ----
+RO_LAN_WHITELIST_FILE="/etc/routerops/lan-devices.known"
+RO_LAN_UNKNOWN_COOLDOWN="604800"      # 同一陌生 MAC 多久内只告警一次（秒）
+RO_IOT_TARGETS_FILE="/etc/routerops/lan-watch.targets"
+RO_IOT_OFFLINE_SEC="1800"             # 连续离线多少秒后告警
+RO_IOT_ALERT_COOLDOWN="21600"         # 信号/传输异常告警冷却（秒）
+RO_IOT_SIG_MIN="-72"                  # 低于此值算信号过弱
+RO_IOT_SIG_MAX="-25"                  # 高于此值算信号过强
+RO_IOT_TXFAIL_PCT="15"                # tx failed 占比阈值（%）
+
+# ---- 外网看门狗 ----
+RO_WD_PING_TARGET="223.5.5.5"
+RO_WD_HTTP_URL="http://www.baidu.com"
+
+# ---- 网络质量 ----
+RO_QUALITY_URL="https://mirrors.tuna.tsinghua.edu.cn/ubuntu-releases/26.10/ubuntu-26.10-beta-desktop-amd64.iso"
+RO_QUALITY_SECONDS="15"
+RO_QUALITY_MIN_MBPS="10"
+RO_QUALITY_MAX_RETRANS="5"
+
+# ---- 日志保留（行数）----
+RO_LOG_KEEP_MAIL="300"
+RO_LOG_KEEP_CHANOPT="400"
+RO_LOG_KEEP_QUALITY="250"
+RO_LOG_KEEP_TRAFFIC="2160"
+RO_LOG_KEEP_WATCH="300"

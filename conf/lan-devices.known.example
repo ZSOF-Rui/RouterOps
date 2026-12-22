@@ -1,0 +1,3 @@
+# 白名单：每行 "mac|备注"（全小写或大写均可，脚本按不区分大小写匹配）
+# aa:bb:cc:dd:ee:01|my-laptop
+# aa:bb:cc:dd:ee:02|my-phone

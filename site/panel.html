@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouterOps 面板 · 在线 Demo</title>
+<meta name="description" content="RouterOps 外部面板 Demo：开关各模块、生成 routerops.conf 配置片段。纯静态页面，不连接路由器。">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="">RouterOps</a>
+    <nav class="nav">
+      <a href="index.html">首页</a>
+      <a href="panel.html">在线 Demo</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="topbar">
+    <h1>外部面板 · 在线 Demo</h1>
+    <span id="statusBadge" class="badge">演示模式</span>
+  </div>
+  <p class="panel-tip">这是纯静态的 <strong>演示 / 配置生成器</strong>：所有数据只保存在你的浏览器 localStorage，不连接路由器、不发网络请求。真正的路由器控制请查看 README 的安装步骤。面板开关状态对应 <code>RO_PANEL_ENABLED</code>。</p>
+
+  <div class="master">
+    <div>
+      <h2>面板开关</h2>
+      <p>关闭后，此页面会隐藏全部配置项并显示「已关闭」提示（演示）</p>
+    </div>
+    <label class="switch" aria-label="面板开关">
+      <input type="checkbox" id="panelEnabled" checked>
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div id="closedBox" class="closed-box hidden" style="display:none">
+    <strong>面板已关闭</strong>
+    RO_PANEL_ENABLED = 0<br>
+    <span style="font-size:13px">（演示：重新打开上方开关即可恢复）</span>
+  </div>
+
+  <div id="panelBody" class="panel-body">
+    <h2 style="font-size:19px;margin:26px 0 4px">模块开关</h2>
+    <p class="panel-tip" style="margin-bottom:0">开关仅影响下方生成的配置片段和演示状态。</p>
+    <div class="modules" id="modules"></div>
+
+    <div class="card" style="margin-top:16px">
+      <h3>基础设置</h3>
+      <div class="formrow">
+        <label class="field">收件邮箱（占位符）
+          <input id="mailTo" type="text" placeholder="you@example.com" autocomplete="off">
+        </label>
+        <label class="field">空闲重启阈值（MB / 60 秒）
+          <input id="rebootMb" type="number" min="0" step="1" value="1">
+        </label>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+        <button class="btn small" id="genBtn" type="button">生成配置片段</button>
+        <button class="btn ghost small" id="copyBtn" type="button">复制</button>
+        <button class="btn ghost small" id="resetBtn" type="button">重置演示</button>
+      </div>
+      <div class="result">
+        <pre id="configPreview" aria-live="polite">点击「生成配置片段」后在这里显示…</pre>
+      </div>
+    </div>
+
+    <p style="color:var(--muted);font-size:12.5px;margin-top:16px">注：这些开关只是配置生成器的输入；脚本是否运行由 crontab 中的条目决定。Demo 中的邮箱输入不会保存到外部。</p>
+  </div>
+</main>
+
+<div id="toast" class="toast" role="status"></div>
+<footer class="site-footer">RouterOps Panel Demo · 无后端 · 无网络请求</footer>
+<script src="assets/panel.js"></script>
+</body>
+</html>
