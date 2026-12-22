@@ -40,7 +40,7 @@ RouterOps 是给「自己拥有或获授权管理」的路由器用的运维脚�
 - 安装时生成 `/usr/lib/routerops/sha256sums`；`routerops-selfcheck.sh` 可随时 `sha256sum -c` 验证脚本未被篡改（也检查配置 600、依赖命令）。
 - 可选：把 selfcheck 加进 cron（例如每天 12:05）或与 param-check 一起跑，不一致时发邮件告警。
 
-## 2. 仍需你自己负责的部分
+## 2. 仍需用户自行负责的部分
 
 - **路由器本身**：改掉默认密码、禁用 WAN 管理、SSH 只允许可信 LAN、固件保持更新。
 - **凭据管理**：不要把 `/etc/routerops/routerops.conf`、`/etc/msmtprc`、`lan-devices.known`、`lan-watch.targets` 或任何日志 / `.eml` 放进仓库或聊天记录。
